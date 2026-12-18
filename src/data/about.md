@@ -11,6 +11,8 @@ My research interests include AI systems security. Besides, I am also exploring 
     - Fuzzing for everything (software and hardware), Fuzzing with LLMs
 
 # News
+*Dec 18, 2026*🎉 Our research paper "AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents" was accepted by ICLR 2027.
+
 *Oct 16, 2026*🎉 Our research paper "From History to FUTURE and Back Again: Bidirectional Fuzzing for Deep Learning Libraries" was accepted by EMSE.
 
 *Jun 27, 2026*🎉 Our research paper "Confused Deputy Attack Against Model Context Protocol" was accepted by TOSEM.
@@ -30,6 +32,10 @@ My research interests include AI systems security. Besides, I am also exploring 
 *Mar 18, 2025*🏅 [FUTURE](https://github.com/Redempt1onzzZZ/FUTURE) won the [ACM SIGSOFT Distinguished Paper Award](https://www.sigsoft.org/awards/distinguishedPaperAward.html) at ICSE 2025. -->
 
 # Selected Publications
+- <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICLR'27] </span><span style="font-weight: bold;">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</span><br>
+<span style="font-weight: bold;">Zhiyuan Li</span><span>, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, Xiang Ling</span><br>
+<span style="font-size: 0.8em; color: #555;">In Proceedings of the Fifteenth International Conference on Learning Representations, San Francisco, USA</span><br></span>
+
 - <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[EMSE'26] </span><span style="font-weight: bold;">From History to FUTURE and Back Again: Bidirectional Fuzzing for Deep Learning Libraries</span> <a href="https://link.springer.com/article/10.1007/s10664-026-10996-z">[Paper]</a> <a href="https://github.com/Redempt1onzzZZ/FUTURE_v2">[Artifact]</a><br>
 <span style="font-weight: bold;">Zhiyuan Li</span><span>, Jingzheng Wu, Xiang Ling, Tianyue Luo, Xing Cui, Zhiqing Rui</span><br>
 <span style="font-size: 0.8em; color: #555;">Empirical Software Engineering (EMSE)</span><br></span>
@@ -58,6 +64,10 @@ My research interests include AI systems security. Besides, I am also exploring 
 <span style="font-size: 0.8em; color: #555;">ACM Transactions on Software Engineering and Methodology (TOSEM)</span><br></span>
 
 # Publications
+- <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICLR'27] </span><span style="font-weight: bold;">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</span><br>
+<span style="font-weight: bold;">Zhiyuan Li</span><span>, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, Xiang Ling</span><br>
+<span style="font-size: 0.8em; color: #555;">In Proceedings of the Fifteenth International Conference on Learning Representations, San Francisco, USA</span><br></span>
+
 - <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICSE'25] </span><span style="font-weight: bold;">The Seeds of the FUTURE Sprout from History: Fuzzing for Unveiling Vulnerabilities in Prospective Deep Learning Libraries</span> <a href="https://arxiv.org/abs/2412.01317">[Paper]</a> <a href="https://github.com/Redempt1onzzZZ/FUTURE">[Artifact]</a><br>
 <span style="font-weight: bold;">Zhiyuan Li</span><span>, Jingzheng Wu, Xiang Ling, Tianyue Luo, Zhiqing Rui, Yanjun Wu</span><br>
 <span style="font-size: 0.8em; color: #555;">In Proceedings of the 47th ACM SIGSOFT International Conference on Software Engineering, Ottawa, Canada</span><br>
