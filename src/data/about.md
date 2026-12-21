@@ -32,7 +32,7 @@ My research interests include AI systems security. Besides, I am also exploring 
 *Mar 18, 2025*🏅 [FUTURE](https://github.com/Redempt1onzzZZ/FUTURE) won the [ACM SIGSOFT Distinguished Paper Award](https://www.sigsoft.org/awards/distinguishedPaperAward.html) at ICSE 2025. -->
 
 # Selected Publications
-- <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICLR'27] </span><span style="font-weight: bold;">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</span><br>
+- <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICLR'27] </span><span style="font-weight: bold;">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</span> <a href="https://arxiv.org/pdf/2612.29904">[Paper]</a><br>
 <span style="font-weight: bold;">Zhiyuan Li</span><span>, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, Xiang Ling</span><br>
 <span style="font-size: 0.8em; color: #555;">In Proceedings of the Fifteenth International Conference on Learning Representations, San Francisco, USA</span><br></span>
 
@@ -64,7 +64,7 @@ My research interests include AI systems security. Besides, I am also exploring 
 <span style="font-size: 0.8em; color: #555;">ACM Transactions on Software Engineering and Methodology (TOSEM)</span><br></span>
 
 # Publications
-- <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICLR'27] </span><span style="font-weight: bold;">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</span><br>
+- <span class="pub-body"><span style="color: #1E5387; font-weight: bold;">[ICLR'27] </span><span style="font-weight: bold;">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</span> <a href="https://arxiv.org/pdf/2612.29904">[Paper]</a><br>
 <span style="font-weight: bold;">Zhiyuan Li</span><span>, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, Xiang Ling</span><br>
 <span style="font-size: 0.8em; color: #555;">In Proceedings of the Fifteenth International Conference on Learning Representations, San Francisco, USA</span><br></span>
 
