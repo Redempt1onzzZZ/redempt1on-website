@@ -11,6 +11,8 @@
     "node": ">=16.x"
   },
   "scripts": {
+    "prebuild": "node src/pages/sync.cjs",
+    "prestart": "node src/pages/sync.cjs",
     "analyze": "npm run build && source-map-explorer build/static/js/*.chunk.js",
     "build": "rimraf ./build && react-scripts build",
     "lint": "eslint \"**/*.js\"",

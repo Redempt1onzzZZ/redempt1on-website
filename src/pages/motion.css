@@ -1,0 +1,195 @@
+@font-face {
+  font-family: ZaneSignature;
+  src: url('./bakudai-light.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+5FD7, U+674E, U+9060;
+}
+.zane .identity h1 [lang] {
+  position: relative;
+  top: 3px;
+  font:
+    400 clamp(24px, 2.55vw, 33px) / 1.14 ZaneSignature,
+    'Kaiti SC',
+    STKaiti,
+    serif;
+  color: var(--fg);
+  letter-spacing: 0.035em;
+}
+.zane .latin {
+  display: inline-block;
+  white-space: nowrap;
+}
+.zane .z-nav::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: left;
+  background: var(--accent);
+  transform: scaleX(var(--read, 0));
+}
+.zane #z-links a[aria-current]::after {
+  bottom: 12px;
+  height: 1px;
+}
+.zane .portrait img {
+  --portrait-shadow: var(--accent);
+  box-shadow: 6px 7px 0 var(--portrait-shadow);
+}
+.zane.night .portrait img {
+  --portrait-shadow: #4e75ba;
+}
+@media (max-width: 800px) {
+  .zane .portrait img {
+    box-shadow: 3px 4px 0 var(--portrait-shadow);
+  }
+}
+@media (max-width: 600px) {
+  .zane .identity h1 [lang] {
+    font-size: clamp(20px, 5.55vw, 22px);
+    top: 1px;
+    margin-top: 4px;
+  }
+}
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pen-in {
+  from {
+    opacity: 0.15;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes type-in {
+  from {
+    clip-path: inset(-5% 100% -5% 0);
+  }
+  to {
+    clip-path: inset(-5% -2% -5% 0);
+  }
+}
+@keyframes cursor-in {
+  from {
+    transform: translateX(-5.34em);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes breathe {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(-12px -12px calc(100% + 12px));
+  }
+  to {
+    clip-path: inset(-12px);
+  }
+}
+@keyframes z-palette {
+  from {
+    clip-path: circle(0 at var(--z-origin));
+  }
+  to {
+    clip-path: circle(var(--z-radius) at var(--z-origin));
+  }
+}
+@keyframes jump-mark {
+  from {
+    background-color: var(--hover);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.zane) {
+    scroll-behavior: smooth;
+  }
+  .zane .latin {
+    animation: type-in 0.63s steps(10, end) both;
+  }
+  .zane .cursor {
+    animation:
+      cursor-in 0.63s steps(10, end) both,
+      breathe 1s 0.68s steps(1, end) 3;
+  }
+  .zane .identity h1 [lang] {
+    animation: pen-in 0.55s 0.64s ease-out both;
+  }
+  .zane .role {
+    animation: lift-in 0.5s 0.17s both;
+  }
+  .zane .bio {
+    animation: lift-in 0.55s 0.24s both;
+  }
+  .zane .socials {
+    animation: lift-in 0.48s 0.38s both;
+  }
+  .zane .portrait {
+    animation: uncover 0.74s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+  }
+  .zane .portrait img {
+    transform: perspective(750px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.45s cubic-bezier(0.18, 0.74, 0.27, 1);
+  }
+  .zane .switch:hover svg {
+    transform: rotate(-22deg);
+  }
+  .zane .switch svg,
+  .zane .socials svg,
+  .zane .resources svg {
+    transition: transform 0.25s ease;
+  }
+  .zane :is(.socials, .resources) :is(a, button):hover svg {
+    transform: translateY(-2px);
+  }
+  .zane .paper:target {
+    animation: jump-mark 1.4s 0.34s ease-out;
+  }
+  .zane .citation,
+  .zane .search,
+  .zane details[open] ul {
+    animation: lift-in 0.24s ease-out both;
+  }
+  html:has(.zane)::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html:has(.zane)::view-transition-new(root) {
+    animation: z-palette 0.56s cubic-bezier(0.57, 0, 0.2, 1) both;
+    mix-blend-mode: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zane * {
+    transition: none !important;
+  }
+}
+
+.zane .bio p:first-child {text-wrap:pretty}

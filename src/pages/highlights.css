@@ -1,0 +1,236 @@
+.zane .story-trigger {
+  margin-left: auto;
+  margin-right: 20px;
+  padding: 7px 0;
+  gap: 6px;
+  font: 550 13px var(--mono);
+  color: var(--accent) !important;
+}
+.zane .story-trigger svg {
+  transition: transform 0.24s ease;
+}
+.zane .story-trigger:hover svg {
+  transform: translateX(2px);
+}
+html:has(.showcase[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.zane .showcase {
+  width: min(610px, 92vw);
+  max-width: none;
+  max-height: 90dvh;
+  overflow: auto;
+  color: var(--body);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 26px 100px #08132930;
+  margin: auto;
+  padding: 0;
+  font: 500 13px/1.5 var(--mono);
+  letter-spacing: -0.025em;
+}
+.zane .showcase::backdrop {
+  background: rgba(12, 18, 32, 0.42);
+  backdrop-filter: blur(6px);
+}
+.zane .deck-top,
+.zane .deck-controls,
+.zane .sketch div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.zane .deck-top,
+.zane .deck-controls {
+  padding: 6px 22px;
+  height: 54px;
+}
+.zane .deck-top {
+  color: var(--fg);
+  font-weight: 650;
+}
+.zane .deck-controls {
+  border-top: 1px solid var(--line);
+  justify-content: flex-start;
+  gap: 12px;
+  height: 62px;
+}
+.zane .showcase button {
+  min-width: 36px;
+  min-height: 36px;
+  font: 500 22px var(--mono);
+}
+.zane .showcase button:hover {
+  background: var(--hover);
+}
+.zane .showcase .play-stories {
+  font: 550 13px var(--mono);
+  margin-left: auto;
+  padding: 0 8px;
+}
+.zane .sketch {
+  border-block: 1px solid var(--line);
+  padding-bottom: 18px;
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center;
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--accent) 8%, transparent) 1px,
+      transparent 1px
+    );
+}
+.zane .sketch svg {
+  width: 100%;
+  display: block;
+}
+.zane .sketch path,
+.zane .sketch circle {
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zane .sketch circle {
+  fill: var(--bg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.zane .sketch .r0 {
+  stroke: var(--muted);
+  stroke-width: 1.7;
+}
+.zane .sketch .r2 {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.zane .sketch div {
+  padding: 0 5%;
+  font-size: clamp(10px, 2.8vw, 13px);
+  color: var(--body);
+}
+.zane .sketch span:nth-child(2) {
+  color: var(--accent);
+}
+.zane .story-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 224px;
+  padding: 24px 30px;
+  gap: 10px;
+}
+.zane .story-text h3 {
+  font: 700 clamp(19px, 4vw, 26px) / 1.2 var(--mono);
+  letter-spacing: -0.05em;
+}
+.zane .story-text p {
+  font: 400 15px/1.6 var(--text);
+  letter-spacing: -0.01em;
+}
+.zane .story-text a {
+  color: var(--accent) !important;
+  margin-top: auto;
+}
+.zane .deck-meta {
+  color: var(--muted);
+}
+.zane .story-timer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: story-time 9s linear;
+}
+@keyframes story-time {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes trace-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes signal-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zane .showcase[open] {
+    animation: lift-in 0.32s ease-out both;
+  }
+  .zane .showcase[open] .story-text {
+    animation: lift-in 0.4s ease-out both;
+  }
+  .zane .showcase[open] .route {
+    stroke-dasharray: 1;
+    animation: trace-line 1s cubic-bezier(0.3, 0.2, 0.2, 1) both;
+  }
+  .zane .showcase[open] .r1 {
+    animation-delay: 0.32s;
+  }
+  .zane .showcase[open] .r2 {
+    animation-delay: 0.82s;
+  }
+  .zane .showcase[open] circle {
+    animation: signal-in 0.42s 0.4s cubic-bezier(0.3, 0.1, 0.4, 1.6) both;
+  }
+  .zane .showcase[open] circle:last-child {
+    animation-delay: 1.02s;
+  }
+}
+@media (max-width: 600px) {
+  .zane .story-trigger {
+    margin-right: 6px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .zane .story-text {
+    padding: 18px 20px;
+    min-height: 244px;
+  }
+  .zane .deck-top,
+  .zane .deck-controls {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .zane .pub-head h2 {
+    font-size: 18px;
+  }
+  .zane .story-trigger {
+    font-size: 11px;
+    margin-right: 0;
+  }
+  .zane .story-text {
+    min-height: 260px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zane .story-timer {
+    background: none;
+  }
+}

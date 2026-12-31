@@ -4,6 +4,7 @@ import Markdown from 'markdown-to-jsx';
 
 import { pubLinkMarkdownOptions } from '../components/Markdown/pubLinkOverrides';
 import Main from '../layouts/Main';
+import { addVenueMarks } from './venueInfo';
 
 /** Omit # Preprint, # Journal, and # Publications on About; Selected Publications is kept. */
 function stripFullPublicationsSection(text) {
@@ -42,7 +43,9 @@ const About = () => {
             <p>(in about {count} words)</p>
           </div>
         </header>
-        <Markdown options={pubLinkMarkdownOptions}>{displayMarkdown}</Markdown>
+        <Markdown options={pubLinkMarkdownOptions}>
+          {addVenueMarks(displayMarkdown)}
+        </Markdown>
       </article>
     </Main>
   );

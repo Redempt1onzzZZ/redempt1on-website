@@ -1,0 +1,176 @@
+[
+  {
+    "id": "authdiff",
+    "title": "AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents",
+    "authors": [
+      "Zhiyuan Li",
+      "Jingzheng Wu",
+      "Guanyao Huang",
+      "Tianyue Luo",
+      "Xing Cui",
+      "Xiang Ling"
+    ],
+    "venue": "In Proceedings of the Fifteenth International Conference on Learning Representations, San Francisco, USA",
+    "type": "Conference",
+    "abbr": "ICLR",
+    "year": "2027",
+    "url": "https://arxiv.org/pdf/2612.29904",
+    "selected": true,
+    "award": false
+  },
+  {
+    "id": "from-history-to-future-and-back-again",
+    "title": "From History to FUTURE and Back Again: Bidirectional Fuzzing for Deep Learning Libraries",
+    "authors": [
+      "Zhiyuan Li",
+      "Jingzheng Wu",
+      "Xiang Ling",
+      "Tianyue Luo",
+      "Xing Cui",
+      "Zhiqing Rui"
+    ],
+    "venue": "Empirical Software Engineering (EMSE)",
+    "type": "Journal",
+    "abbr": "EMSE",
+    "year": "2026",
+    "url": "https://link.springer.com/article/10.1007/s10664-026-10996-z",
+    "code": "https://github.com/Redempt1onzzZZ/FUTURE_v2",
+    "selected": true,
+    "award": false
+  },
+  {
+    "id": "confused-deputy-attack-against-model-context-protocol",
+    "title": "Confused Deputy Attack Against Model Context Protocol",
+    "authors": [
+      "Zhiyuan Li",
+      "Jingzheng Wu",
+      "Yuhao Peng",
+      "Tianyue Luo",
+      "Xing Cui",
+      "Xiang Ling"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "type": "Journal",
+    "abbr": "TOSEM",
+    "year": "2026",
+    "url": "https://zanelee.site/papers/puppet.pdf",
+    "code": "https://github.com/Redempt1onzzZZ/Puppet",
+    "selected": true,
+    "award": false
+  },
+  {
+    "id": "towards-secure-agent-skills",
+    "title": "Towards Secure Agent Skills: Architecture, Threat Taxonomy, and Security Analysis",
+    "authors": [
+      "Zhiyuan Li",
+      "Jingzheng Wu",
+      "Xiang Ling",
+      "Xing Cui",
+      "Tianyue Luo"
+    ],
+    "venue": "arXiv preprint (cs.CR)",
+    "type": "Preprint",
+    "abbr": "arXiv",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2604.02837",
+    "selected": false,
+    "award": false
+  },
+  {
+    "id": "similarity-guided-block-level-mutation-for-risc-v-processor-fuzzing",
+    "title": "Similarity-guided Block-level Mutation for RISC-V Processor Fuzzing",
+    "authors": [
+      "Hao Lyu",
+      "Jingzheng Wu",
+      "Xiang Ling",
+      "Yicheng Zhong",
+      "Zhiyuan Li",
+      "Tianyue Luo"
+    ],
+    "venue": "In Proceedings of the 29th Design, Automation and Test in Europe Conference, Verona, Italy",
+    "type": "Conference",
+    "abbr": "DATE",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2601.11838",
+    "code": "https://github.com/has2lab/SimFuzz",
+    "selected": false,
+    "award": false
+  },
+  {
+    "id": "vfcionx",
+    "title": "VFCionX: Bridging Large and Small Models for Robust Vulnerability-Fixing Commit Identification",
+    "authors": [
+      "Xing Cui",
+      "Jingzheng Wu",
+      "Wenxiang Ou",
+      "Tianyue Luo",
+      "Zhiyuan Li",
+      "Xiang Ling"
+    ],
+    "venue": "In Proceedings of the 40th Annual AAAI Conference on Artificial Intelligence, Singapore",
+    "type": "Conference",
+    "abbr": "AAAI",
+    "year": "2026",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/36976",
+    "selected": false,
+    "award": false
+  },
+  {
+    "id": "the-seeds-of-the-future-sprout-from-history",
+    "title": "The Seeds of the FUTURE Sprout from History: Fuzzing for Unveiling Vulnerabilities in Prospective Deep Learning Libraries",
+    "authors": [
+      "Zhiyuan Li",
+      "Jingzheng Wu",
+      "Xiang Ling",
+      "Tianyue Luo",
+      "Zhiqing Rui",
+      "Yanjun Wu"
+    ],
+    "venue": "In Proceedings of the 47th ACM SIGSOFT International Conference on Software Engineering, Ottawa, Canada",
+    "type": "Conference",
+    "abbr": "ICSE",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2412.01317",
+    "code": "https://github.com/Redempt1onzzZZ/FUTURE",
+    "selected": true,
+    "award": true
+  },
+  {
+    "id": "optionfuzz",
+    "title": "OptionFuzz: Fuzzing SMT Solvers with Optimized Option Exploration via Large Language Models",
+    "authors": [
+      "Yuhao Peng",
+      "Jingzheng Wu",
+      "Xiang Ling",
+      "Zhiyuan Li",
+      "Tianyue Luo",
+      "Yanjun Wu"
+    ],
+    "venue": "In Proceedings of the 41st IEEE International Conference on Software Maintenance and Evolution, Auckland, New Zealand",
+    "type": "Conference",
+    "abbr": "ICSME",
+    "year": "2025",
+    "url": "https://www.computer.org/csdl/proceedings-article/icsme/2025/958700a260/2bgg1mfU6tO",
+    "code": "https://github.com/Heaven2024/OptionFuzz",
+    "selected": false,
+    "award": false
+  },
+  {
+    "id": "rmgenie",
+    "title": "RMGenie: An LLM-Based Agent Framework for Open Source Software README Generation",
+    "authors": [
+      "Xing Cui",
+      "Jingzheng Wu",
+      "Zhiyuan Li",
+      "Tianyue Luo",
+      "Xiang Ling"
+    ],
+    "venue": "In Proceedings of the 41st IEEE International Conference on Software Maintenance and Evolution, Auckland, New Zealand",
+    "type": "Conference",
+    "abbr": "ICSME",
+    "year": "2025",
+    "url": "https://ieeexplore.ieee.org/document/11186105",
+    "selected": false,
+    "award": false
+  }
+]

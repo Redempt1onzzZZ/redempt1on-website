@@ -4,6 +4,7 @@ import Markdown from 'markdown-to-jsx';
 
 import { pubLinkMarkdownOptions } from '../components/Markdown/pubLinkOverrides';
 import Main from '../layouts/Main';
+import { addVenueMarks } from './venueInfo';
 
 const Publications = () => {
   const [markdown, setMarkdown] = useState('');
@@ -44,7 +45,7 @@ const Publications = () => {
           </div>
         </header>
         {markdown ? (
-          <Markdown options={markdownOptions}>{markdown}</Markdown>
+          <Markdown options={markdownOptions}>{addVenueMarks(markdown)}</Markdown>
         ) : (
           <p>Loading publications...</p>
         )}

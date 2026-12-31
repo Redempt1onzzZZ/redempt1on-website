@@ -23,6 +23,7 @@ describe('renders the app', () => {
   let container;
 
   beforeEach(async () => {
+    window.history.replaceState(null, '', '/');
     container = document.createElement('div');
     document.body.appendChild(container);
     await act(async () => {
@@ -44,10 +45,21 @@ describe('renders the app', () => {
     expect(document.title).toBe('Zane Lee');
   });
 
+  it('shows selected papers and can expand the list', async () => {
+    const list = () => document.querySelectorAll('#publications article');
+    const selected = list().length;
+    expect(selected).toBeGreaterThan(0);
+    const all = document.querySelector('#publications .filters button:nth-child(2)');
+    await act(async () => { all.click(); });
+    expect(all).toHaveAttribute('aria-pressed', 'true');
+    expect(list().length).toBeGreaterThanOrEqual(selected);
+    expect(list()).toHaveLength(Number(all.querySelector('span').textContent));
+  });
+
   it('can navigate to /about', async () => {
     expect.assertions(7);
     const aboutLink = document.querySelector(
-      '#header > nav > ul > li:nth-child(1) > a',
+      '.z-archive > a:nth-child(1)',
     );
     expect(aboutLink).toBeInTheDocument();
     await act(async () => {
@@ -64,7 +76,7 @@ describe('renders the app', () => {
   it('can navigate to /publications', async () => {
     expect.assertions(3);
     const publicationsLink = document.querySelector(
-      '#header > nav > ul > li:nth-child(2) > a',
+      '.z-archive > a:nth-child(2)',
     );
     expect(publicationsLink).toBeInTheDocument();
     await act(async () => {
@@ -77,7 +89,7 @@ describe('renders the app', () => {
   it('can navigate to /honors', async () => {
     expect.assertions(3);
     const honorsLink = document.querySelector(
-      '#header > nav > ul > li:nth-child(3) > a',
+      '.z-archive > a:nth-child(3)',
     );
     expect(honorsLink).toBeInTheDocument();
     await act(async () => {
@@ -90,7 +102,7 @@ describe('renders the app', () => {
   it('can navigate to /contact', async () => {
     expect.assertions(3);
     const contactLink = document.querySelector(
-      '#header > nav > ul > li:nth-child(4) > a',
+      '.z-archive > a:nth-child(4)',
     );
     expect(contactLink).toBeInTheDocument();
     await act(async () => {

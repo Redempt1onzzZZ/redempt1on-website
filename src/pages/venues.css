@@ -1,0 +1,55 @@
+.z-mark {
+  display:inline-block;
+  vertical-align:middle;
+  width:27px;
+  height:27px;
+  flex:none;
+  background-color:transparent;
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+}
+
+.z-mark[data-venue="ICLR"] {background-image:url("./venues/iclr.svg")}
+.z-mark[data-venue="TOSEM"] {background-image:url("./venues/acm.svg")}
+.z-mark[data-venue="arXiv"] {
+  background-image:url("./venues/arxiv.svg");
+  background-size:auto 88%;
+}
+
+/* The symbol occupies the left end of these horizontal wordmarks. */
+.z-mark[data-venue="AAAI"] {
+  background-image:url("./venues/aaai-color.svg");
+  background-size:auto 93%;
+  background-position:1px center;
+}
+.night .z-mark[data-venue="AAAI"] {background-image:url("./venues/aaai-white.svg")}
+.z-mark[data-venue="EMSE"] {
+  background-image:url("./venues/springer.webp");
+  background-size:auto 100%;
+  background-position:left center;
+}
+.night .z-mark[data-venue="EMSE"] {filter:brightness(0) invert(.91)}
+
+.z-mark[data-venue="DATE-2026"] {
+  width:43px;
+  background-image:url("./venues/date-2026.png");
+  filter:brightness(.46) saturate(2.2);
+}
+.night .z-mark[data-venue="DATE-2026"] {filter:none}
+
+/* Clip only the outer matte, keeping the white lettering and skyline intact. */
+.z-mark[data-venue="ICSME-2025"] {
+  background-image:url("./venues/icsme-2025.png");
+  background-size:auto 29px;
+  background-position:-1px -2px;
+  clip-path:circle(12.25px at 13.4px 13.15px);
+}
+.z-mark[data-venue="ICSE-2025"] {
+  background-image:url("./venues/icse-2025.png");
+  width:30px;
+  height:28px;
+  clip-path:path("M 11 .95 H 26.5 Q 29 -.5 29 1.1 L 27.8 2 V 8 Q 31.5 10 27.8 12.6 V 19 Q 27.8 27.45 20.1 27.45 H 9 Q 5.6 27.45 3.4 23.4 Q -1.8 23.1 2.5 20 L 3.4 17.35 Q -2.5 16 3.2 15.25 V 10 Q 3.5 1.3 11 .95 Z");
+}
+
+.pub-body > .z-mark {margin-right:6px;position:relative;top:-1px}

@@ -1,0 +1,921 @@
+@font-face {
+  font-family: ZaneMono;
+  src: url('./jetbrains-mono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: ZaneText;
+  src: url('./inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body:has(.zane) {
+  margin: 0;
+  padding: 0;
+  background: #fcfcfa;
+}
+body:has(.zane.night) {
+  background: #101215;
+}
+.zane {
+  --bg: #fcfcfa;
+  --fg: #14171b;
+  --body: #343942;
+  --muted: #5d6470;
+  --line: #d5d8dc;
+  --accent: #1d55dc;
+  --hover: #ecf1ff;
+  --gold: #905807;
+  --mono: ZaneMono, Menlo, monospace;
+  --text: ZaneText, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--body);
+  min-height: 100vh;
+  font: 16px/1.65 var(--text);
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+.zane.night {
+  --bg: #101215;
+  --fg: #f3f4f6;
+  --body: #d5d8df;
+  --muted: #a6aeba;
+  --line: #343944;
+  --accent: #86afff;
+  --hover: #1e2a40;
+  --gold: #f7c87f;
+  color-scheme: dark;
+}
+.zane *,
+.zane *::before,
+.zane *::after {
+  box-sizing: border-box;
+}
+.zane :is(h1, h2, h3, p, ul, li, section, article, main, nav, footer, header) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-transform: none;
+  letter-spacing: inherit;
+  font: inherit;
+  color: inherit;
+}
+.zane :is(h1, h2, h3) {
+  color: var(--fg);
+  font-family: var(--mono);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.zane :is(h1, h2, h3) a {
+  letter-spacing: inherit;
+}
+.zane strong {
+  color: var(--fg);
+  font-weight: 640;
+}
+.zane ul {
+  list-style: none;
+}
+.zane button,
+.zane input[type='search'] {
+  all: unset;
+  box-sizing: border-box;
+}
+.zane a,
+.zane button {
+  border: 0;
+  cursor: pointer;
+  outline-offset: 4px;
+  text-decoration: none;
+  text-transform: none;
+  transition:
+    color 0.15s,
+    background 0.15s;
+  color: inherit !important;
+}
+.zane button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.zane a:focus-visible,
+.zane button:focus-visible,
+.zane summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.zane a:hover,
+.zane button:hover,
+.zane p a,
+.zane li a,
+.zane .empty button {
+  color: var(--accent) !important;
+}
+.zane p a:hover,
+.zane li a:hover,
+.zane h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zane svg {
+  flex: none;
+  vertical-align: middle;
+}
+.zane ::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+.zane .z-wrap {
+  width: min(1040px, 88%);
+  margin-inline: auto;
+}
+.zane section,
+.zane article {
+  scroll-margin-top: 94px;
+}
+.zane .z-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.zane .bar,
+.zane nav,
+.zane .brand,
+.zane .socials,
+.zane .socials a,
+.zane .resources,
+.zane .resources a,
+.zane .pub-head,
+.zane .filters,
+.zane .search {
+  display: flex;
+  align-items: center;
+}
+.zane .bar {
+  height: 68px;
+  font: 500 13px var(--mono);
+  letter-spacing: -0.025em;
+}
+.zane .brand {
+  font-size: 17px;
+  font-weight: 750;
+  gap: 8px;
+  color: var(--fg) !important;
+  letter-spacing: -0.05em;
+  margin-right: auto;
+}
+.zane .brand svg {
+  width: 25px;
+  height: 25px;
+  color: var(--accent);
+}
+.zane nav {
+  gap: clamp(16px, 2.4vw, 34px);
+  height: 100%;
+}
+.zane nav a {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+.zane nav a[aria-current] {
+  color: var(--accent) !important;
+}
+.zane nav a[aria-current]::after {
+  content: '';
+  height: 2px;
+  position: absolute;
+  bottom: -1px;
+  background: currentColor;
+  width: 100%;
+}
+.zane .switch,
+.zane .mobile {
+  height: 38px;
+  width: 38px;
+  color: var(--fg) !important;
+}
+.zane .switch {
+  margin: 0 -8px 0 28px;
+}
+.zane .switch svg {
+  width: 20px;
+  height: 20px;
+}
+.zane .mobile {
+  display: none;
+}
+.zane .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 15px 8%;
+  padding: 58px 0 50px;
+  align-items: center;
+}
+.zane h1 {
+  font-size: clamp(42px, 4.8vw, 62px);
+  letter-spacing: -0.072em;
+  font-weight: 780;
+  display: flex;
+  align-items: center;
+  line-height: 1.12;
+}
+.zane h1 [lang] {margin-left:20px}
+.zane .cursor {
+  width: clamp(2px, 0.065em, 4px);
+  height: 0.8em;
+  display: inline-block;
+  background: var(--accent);
+  margin: 3px 0 0 0.13em;
+}
+.zane .role {
+  font: 550 16px/1.4 var(--mono);
+  margin-top: 13px;
+  letter-spacing: -0.03em;
+}
+.zane .role span {
+  color: var(--muted);
+}
+.zane .bio {
+  max-width: 670px;
+}
+.zane .bio p + p {
+  margin-top: 10px;
+}
+.zane .portrait {
+  position: relative;
+  grid-area: 1/2/3/3;
+  width: 222px;
+  justify-self: center;
+  isolation: isolate;
+}
+.zane .portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  padding: 2px;
+  background: var(--bg);
+}
+.zane .socials {
+  margin-top: 22px;
+  gap: 25px;
+  flex-wrap: wrap;
+  color: var(--fg);
+  font: 550 13.5px var(--mono);
+  letter-spacing: -0.035em;
+}
+.zane .socials a,
+.zane .resources a,
+.zane .resources button,
+.zane .citation button {
+  gap: 7px;
+}
+.zane .zone {
+  border-top: 1px solid var(--line);
+  padding: 30px 0 32px;
+}
+.zane h2 {
+  font-size: 26px;
+  letter-spacing: -0.055em;
+}
+.zane h2 span {
+  color: var(--accent);
+  margin-right: 2px;
+}
+.zane .entries,
+.zane .summary ul {
+  margin-top: 17px;
+  display: grid;
+  gap: 9px;
+}
+.zane li {
+  font-size: 15px;
+  display: flex;
+  gap: 19px;
+  align-items: baseline;
+  line-height: 1.55;
+}
+.zane li time {
+  flex: none;
+  color: var(--muted);
+  font: 450 13px/1.5 var(--mono);
+  letter-spacing: -0.02em;
+}
+.zane .entries time::before {
+  content: '├─';
+  color: var(--accent);
+  margin-right: 10px;
+}
+.zane .entries li:last-child time::before {
+  content: '└─';
+}
+.zane .entries a {
+  font-weight: 560;
+}
+.zane .pub-head {
+  justify-content: space-between;
+}
+.zane .search-toggle {
+  width: 36px;
+  height: 36px;
+  margin-right: -6px;
+}
+.zane .search-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+.zane .filters {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0 4px;
+}
+.zane .filters button,
+.zane .search {
+  padding: 6px 11px;
+  gap: 8px;
+  border: 1px solid transparent;
+  font: 500 13px/1.45 var(--mono);
+  letter-spacing: -0.035em;
+}
+.zane .filters button {
+  border-radius: 4px;
+}
+.zane .filters button:hover,
+.zane .search-toggle:hover,
+.zane .switch:hover {
+  background: var(--hover);
+}
+.zane .filters button span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.zane .filters button[aria-pressed='true'] {
+  color: var(--bg) !important;
+  background: var(--fg);
+}
+.zane .filters button[aria-pressed='true'] span {
+  color: inherit;
+  opacity: 0.85;
+}
+.zane .search {
+  margin-top: 16px;
+  border-color: var(--line);
+  padding: 10px 15px;
+}
+.zane .search:focus-within {
+  border-color: var(--accent);
+}
+.zane input[type='search'] {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-shadow: none;
+  cursor: text;
+}
+.zane .count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.zane .paper {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 16px;
+  padding: 23px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.zane .paper:last-child {
+  border: 0;
+  padding-bottom: 2px;
+}
+.zane .pub-year {
+  color:var(--muted);
+  font:550 15px/1.65 var(--mono);
+}
+.zane .pub-line, .zane .venue {
+  display:flex;
+  align-items:center;
+}
+.zane .pub-line {
+  flex-wrap:wrap;
+  column-gap:18px;
+  row-gap:4px;
+  margin-top:10px;
+}
+.zane .venue {
+  gap:7px;
+  font:500 13px/1.4 var(--mono);
+  letter-spacing:-.025em;
+  max-width:100%;
+}
+.zane .venue strong {font-weight:730;color:var(--fg)}
+.zane .city {color:var(--muted)}
+.zane .inline-year {display:none}
+.zane .resources {position:relative;padding-left:19px}
+.zane .resources::before {
+  content:"";
+  position:absolute;
+  left:0;
+  height:15px;
+  width:1px;
+  background:var(--line);
+}
+.zane .record {
+  min-width: 0;
+}
+.zane h3 {
+  font: 660 18px/1.43 var(--text);
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.zane .authors {
+  margin-top: 5px;
+  font: 400 14px/1.6 var(--text);
+  color: var(--muted);
+}
+.zane .authors strong {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.zane .resources {
+  gap: 18px;
+  font: 550 12.5px/1.5 var(--mono);
+  letter-spacing: -0.025em;
+  color: var(--body);
+}
+.zane .resources svg,
+.zane .citation svg {
+  width: 15px;
+  height: 15px;
+}
+.zane .resources button[aria-expanded='true'] {
+  color: var(--accent) !important;
+}
+.zane .award {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 580 13px/1.4 var(--text);
+  color: var(--gold) !important;
+  margin-top: 8px;
+}
+.zane .citation,
+.zane .empty {
+  background: var(--hover);
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.zane .citation button {
+  margin-top: 8px;
+  font: 550 13px var(--mono);
+}
+.zane .summary {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 7%;
+}
+.zane .summary li,
+.zane details {
+  font-size: 14px;
+}
+.zane .summary time {
+  min-width: 56px;
+}
+.zane .summary summary {
+  cursor: pointer;
+  color: var(--accent);
+  margin-top: 14px;
+  font: 500 13px var(--mono);
+}
+.zane #service dl {
+  display: grid;
+  margin: 17px 0 0;
+  padding: 0;
+  gap: 9px;
+}
+.zane #service dt,
+.zane #service dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font: 400 14px/1.55 var(--text);
+  text-transform: none;
+  letter-spacing: inherit;
+}
+.zane #service dt svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+.zane #service dt span {
+  border-left: 1px solid var(--line);
+  padding-left: 9px;
+  margin-left: 2px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.zane #service dd {
+  padding-left: 24px;
+}
+.zane #service dd span {color: var(--muted)}
+@media (min-width: 801px) and (max-width: 900px) {
+  .zane .summary li {gap: 12px}
+  .zane .summary time {min-width: 52px}
+}
+@media (max-width: 340px) {
+  .zane #service dt span {font-size: 11px; padding-left: 6px; margin-left: 0}
+}
+
+/* Share row heights when an award wraps in the two-column layout. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 801px) {
+    .zane .summary {row-gap: 9px}
+    .zane .summary > section {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+    .zane .summary > #honors {grid-row: span 6}
+    .zane .summary h2 {margin-bottom: 8px}
+    .zane #honors > ul,
+    .zane #service dl {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      margin-top: 0;
+      align-items: start;
+    }
+    .zane .summary summary {margin-top: 5px}
+  }
+}
+@media (max-width: 970px) {
+  .zane .intro {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    column-gap: 5%;
+    padding: 42px 0;
+  }
+  .zane .portrait {
+    width: 175px;
+  }
+  .zane .bio {
+    font-size: 15px;
+  }
+  .zane .socials {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .zane .filters {
+    gap: 2px;
+  }
+  .zane .filters button {
+    padding: 6px 8px;
+  }
+  .zane .switch {
+    margin-left: 14px;
+  }
+  .zane .summary {
+    gap: 4%;
+  }
+}
+@media (max-width: 800px) {
+  .zane .bar {
+    height: 58px;
+  }
+  .zane .mobile {
+    display: inline-flex;
+    margin-right: -8px;
+  }
+  .zane .switch {
+    margin: 0 5px;
+  }
+  .zane nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 10px 6% 18px;
+    height: auto;
+    background: var(--bg);
+    border-block: 1px solid var(--line);
+  }
+  .zane nav.open {
+    display: block;
+  }
+  .zane nav a {
+    height: 42px;
+  }
+  .zane nav a[aria-current]::after {
+    display: none;
+  }
+  .zane .summary {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .zane .intro {
+    grid-template-columns: 1fr 135px;
+    gap: 25px 15px;
+  }
+  .zane .portrait {
+    width: 118px;
+    grid-row: 1;
+  }
+  .zane .bio {
+    grid-column: 1/-1;
+  }
+  .zane .filters button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .zane .paper {
+    grid-template-columns: 56px 1fr;
+  }
+  .zane .entries time::before {
+    display: none;
+  }
+
+}
+@media (max-width: 600px) {
+  .zane .z-wrap {
+    width: 90%;
+  }
+  .zane .intro {
+    grid-template-columns: 1fr 24%;
+    padding: 32px 0;
+    gap: 18px 5px;
+  }
+  .zane h1 {
+    font-size: clamp(25px, 7.95vw, 41px);
+    flex-wrap: wrap;
+  }
+  .zane h1 [lang] {
+    margin: 6px 0 0;
+    font-size: 16px;
+    width: 100%;
+  }
+  .zane .role {
+    font-size: clamp(10.5px, 3.1vw, 14px);
+    margin-top: 10px;
+  }
+  .zane .portrait {
+    width: 90%;
+    max-width: 105px;
+    justify-self: start;
+  }
+  .zane .portrait img {
+    padding: 1px;
+  }
+  .zane .socials {
+    gap: 12px 17px;
+    margin-top: 17px;
+    font-size: 12px;
+  }
+  .zane .socials svg {
+    width: 15px;
+    height: 15px;
+  }
+  .zane .socials a {
+    gap: 5px;
+  }
+  .zane h2 {
+    font-size: 22px;
+  }
+  .zane .zone {
+    padding: 23px 0;
+  }
+  .zane li {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .zane li time {
+    font-size: 11px;
+  }
+  .zane .entries {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  .zane .paper {
+    display: block;
+    padding: 21px 0;
+  }
+  .zane .pub-year {display:none}
+  .zane .inline-year {display:inline}
+  .zane .pub-line {align-items:flex-start;flex-direction:column;gap:4px}
+  .zane .venue {font-size:12.5px}
+  .zane .resources {padding:0}
+  .zane .resources::before {display:none}
+  .zane h3 {
+    font-size: 17px;
+  }
+  .zane .authors {
+    font-size: 13.5px;
+  }
+  .zane .filters {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    margin: 13px 0 1px;
+    gap: 4px;
+  }
+  .zane .filters button {
+    gap: 5px;
+    min-height: 35px;
+    padding: 5px 2px;
+    font-size: clamp(11px, 3vw, 13px);
+    border-color: var(--line);
+  }
+  .zane .resources {
+    gap: 24px;
+  }
+  .zane .resources a,
+  .zane .resources button {
+    min-height: 30px;
+  }
+  .zane section,
+  .zane article {
+    scroll-margin-top: 76px;
+  }
+}
+
+.zane .paper:target .record {
+  position: relative;
+}
+.zane .paper:target .record::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  height: 100%;
+  width: 2px;
+  background: var(--accent);
+}
+@media (max-width: 600px) {
+  .zane .socials {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 32px;
+    row-gap: 0;
+  }
+  .zane .socials a {
+    width: max-content;
+    min-height: 32px;
+  }
+  .zane .paper:target .record::before {
+    left: -10px;
+  }
+  .zane .resources {
+    gap: 14px;
+  }
+}
+.zane .z-archive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0 0 18px;
+  font: 500 13px var(--mono);
+  color: var(--accent);
+}
+
+@font-face {
+  font-family: ZaneHand;
+  src: url('./caveat.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+.zane .study ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.zane .study li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 110px 165px minmax(0,1fr);
+  gap: 19px;
+}
+.zane .study .study-date time {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.zane .study .study-date {
+  white-space: nowrap;
+  color: var(--muted);
+  font: 500 14px/1.55 var(--mono);
+}
+.zane .schools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.zane .schools a {white-space: nowrap}
+.zane .schools a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.zane .school-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background: center / contain no-repeat;
+}
+.zane .school-mark.ucas {background-image: url('./schools/ucas.png')}
+.zane .school-mark.xidian {
+  --seal-ink: #b31922;
+  background-image: url('./schools/xdu-red.png');
+}
+.zane.night .school-mark.ucas {background-image: url('./schools/ucas-white.png')}
+.zane.night .school-mark.xidian {
+  --seal-ink: #fff;
+  background-image: url('./schools/xdu-white.png');
+}
+/* Keep the fine outlines legible at small sizes on low-density displays. */
+@media (max-resolution: 1.5dppx) {
+  .zane .school-mark.xidian {
+    filter: drop-shadow(0 0 0 var(--seal-ink)) drop-shadow(0 0 0 var(--seal-ink));
+  }
+}
+.zane .schools > :nth-child(2)::before {
+  content: '·';
+  color: var(--muted);
+  display: inline-block;
+  margin-right: 12px;
+}
+.zane .short-school {display: none}
+.zane footer.z-wrap {
+  border-top: 1px solid var(--line);
+  padding: 25px 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 450 12px/1.55 var(--mono);
+}
+.zane .signature {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  white-space: nowrap;
+}
+.zane .signature a {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.zane .lyric {
+  font: 500 23px/1.3 ZaneHand, cursive;
+  color: var(--body);
+  letter-spacing: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+.zane .lyric cite {font: inherit; white-space: nowrap}
+.zane .back-up {display:grid;place-items:center;width:32px;height:32px}
+@media (max-width: 1060px) {
+  .zane .lyric {font-size: 21px}
+  .zane .signature {gap: 10px;font-size: 11px}
+  .zane .signature a {padding-left: 10px}
+  .zane footer.z-wrap {gap: 12px}
+}
+@media (max-width: 930px) {
+  .zane .full-school {display: none}
+  .zane .short-school {display: inline}
+  .zane .study li {grid-template-columns: 105px 145px 1fr;gap: 12px}
+  .zane footer.z-wrap {display:grid;grid-template-columns: 1fr auto;gap:16px 10px}
+  .zane .lyric {grid-area: 1 / 1 / 2 / -1;font-size: 23px}
+  .zane .signature {font-size:12px}
+}
+@media (max-width: 764px) {
+  .zane .study li {grid-template-columns: 98px 1fr;gap: 3px 10px}
+  .zane .study .schools {grid-column:2;font-size:14px;column-gap:8px}
+  .zane .schools > :nth-child(2)::before {margin-right:8px}
+  .zane .school-mark {width:25px;height:25px}
+  .zane .schools a:first-child {gap:6px}
+  .zane .study .study-date {font-size:13px}
+  .zane .study ul {gap:16px}
+}
+@media (max-width: 340px) {
+  .zane .study li {grid-template-columns: 89px 1fr}
+  .zane .study .study-date {font-size:12px}
+}
+@media (max-width: 520px) {
+  .zane .schools .department {flex-basis:100%;font-size:13px;text-wrap:balance;padding-left:clamp(0px, 90vw - 289px, 31px)}
+  .zane .schools .department::before {display:none}
+  .zane .signature {font-size:clamp(10px,2.9vw,12px);gap:7px}
+  .zane .signature a {padding-left:7px}
+  .zane .signature .alias {display:none}
+  .zane #honors li > span {text-wrap:pretty}
+  .zane .lyric {font-size:21px}
+  .zane .lyric cite {display:block;margin-top:3px}
+}

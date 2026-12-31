@@ -1,0 +1,4 @@
+Bakudai Light (莫大毛筆字體), v1.48. Original calligraphy by Kouzan Aoyagi.
+Source and usage notes: https://github.com/max32002/bakudaifont
+Source file: https://github.com/max32002/bakudaifont/blob/1.48/webfont/Bakudai-Light.woff
+This web subset contains U+674E, U+5FD7 and U+9060 for the name in the homepage heading.
