@@ -13,7 +13,6 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Index = lazy(() => import('./pages/Index'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Honors = lazy(() => import('./pages/Honors'));
-const Stats = lazy(() => import('./pages/Stats'));
 const Publications = lazy(() => import('./pages/Publications'));
 
 const App = () => (
@@ -23,7 +22,6 @@ const App = () => (
         <Route path="/" element={<Index />} />
         <Route path="/about" element={<About />} />
         <Route path="/honors" element={<Honors />} />
-        <Route path="/stats" element={<Stats />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/publications" element={<Publications />} />
         <Route path="*" element={<NotFound />} />
